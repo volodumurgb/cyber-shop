@@ -1,0 +1,14 @@
+.env
+
+.venv/
+venv/
+env/
+
+
+__pycache__/
+*.pyc
+
+db.sqlite3 
+#idk if it has but anyway
+
+media/

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #0a1017; color: #d7ecff; padding: 20px;">
+    
+    <div style="max-width: 600px; margin: 0 auto; background: #1a1a1a; padding: 30px; border-radius: 10px; border: 1px solid #0099ff;">
+        <h1 style="color: #0099ff; text-align: center;">Дякуємо за замовлення!</h1>
+        <p style="font-size: 16px;">Привіт, <strong>{{ name }}</strong>!</p>
+        <p style="font-size: 16px;">Ми отримали твоє замовлення і вже почали його пакувати. Ми зателефонуємо на номер <strong>{{ phone }}</strong> для уточнення деталей доставки.</p>
+        
+        <h2 style="border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 30px;">Деталі замовлення:</h2>
+        
+        {% for item in cart_items %}
+            <div style="display: flex; align-items: center; border-bottom: 1px solid #333; padding: 15px 0;">
+                
+                {% if item.product.image %}
+                    <img src="{{ domain }}{{ item.product.image.url }}" alt="{{ item.product.title }}" style="width: 80px; height: 80px; border-radius: 8px; object-fit: cover; margin-right: 15px;">
+                {% endif %}
+                
+                <div>
+                    <h3 style="margin: 0 0 5px 0; color: white; font-size: 18px;">{{ item.product.title }}</h3>
+                    
+                    <p style="margin: 0 0 10px 0; color: #888; font-size: 14px;">
+                        {{ item.product.description|truncatechars:80 }}
+                    </p>
+                    
+                    <p style="margin: 0; color: #0099ff; font-weight: bold;">
+                        {{ item.quantity }} шт. × {{ item.product.price }} грн = {{ item.total_price }} грн
+                    </p>
+                </div>
+            </div>
+        {% endfor %}
+        
+        <h2 style="text-align: right; color: #28a745; margin-top: 20px;">
+            Разом до сплати: {{ total_price }} грн
+        </h2>
+        
+        <p style="text-align: center; color: #888; font-size: 12px; margin-top: 40px;">
+            Це автоматичний лист від системи. Будь ласка, не відповідайте на нього.
+        </p>
+    </div>
+
+</body>
+</html>

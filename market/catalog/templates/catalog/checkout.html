@@ -1,0 +1,51 @@
+{% extends "shop/layout.html" %}
+
+{% block title %}Оформлення замовлення{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-glass-card checkout-card">
+        <h1 class="auth-title">Оплата замовлення</h1>
+        
+        <p class="checkout-desc">
+            Заповніть контактні дані. Після цього ви будете перенаправлені на захищений шлюз Stripe для безпечної оплати.
+        </p>
+
+        {% if error %}
+            <div class="checkout-error">
+                Помилка підключення до Stripe: {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="auth-form" style="text-align: left;">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="name">Ваше ім'я:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email (сюди прийде чек):</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Телефон:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <button type="submit" class="shop-button success-btn checkout-submit">
+                <i class="fa-solid fa-lock"></i> Оплатити через Stripe
+            </button>
+        </form>
+        
+        <div class="payment-icons">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-apple-pay"></i>
+            <i class="fa-brands fa-google-pay"></i>
+        </div>
+    </div>
+</div>
+{% endblock %}

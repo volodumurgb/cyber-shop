@@ -1,0 +1,37 @@
+{% extends "shop/layout.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    <p>Ласкаво просимо до нашого каталогу товарів!</p>
+
+    <div class="category-menu">
+        <a href="{% url 'catalog' %}" class="category-btn {% if not category %}active{% endif %}">
+            Всі товари
+        </a>
+        
+        {% for cat in categories %}
+            <a href="{% url 'category_filter' cat.slug %}" class="category-btn {% if category and category.slug == cat.slug %}active{% endif %}">
+                {{ cat.name }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <div class="gallery-grid">
+        {% for product in products %}
+            <div class="card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-img">
+                {% endif %}
+                <h2 class="product-title">{{ product.title }}</h2>
+                <p class="product-desc">{{ product.description }}</p>
+                <h3 class="product-price">{{ product.price }} грн</h3>
+                <i class='fas fa-shopping-cart'></i>
+                <a href="{% url 'cart_add' product.id %}" class="shop-button">Купити</a>
+            </div>
+        {% empty %}
+            <p style="grid-column: 1 / -1; text-align: center; font-size: 20px;">У цій категорії поки немає товарів.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

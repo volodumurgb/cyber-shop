@@ -1,0 +1,115 @@
+{% extends "shop/layout.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="hero">
+
+    <div class="hero-text">
+        <h1>Майбутнє електроніки починається тут</h1>
+
+        <p>
+            Ми продаємо сучасні плати на базі ESP мікроконтролерів —
+            компактні, потужні та готові до створення будь-яких проєктів:
+            від розумного будинку до IoT систем та власних пристроїв.
+        </p>
+
+        <a href="{% url 'catalog' %}" class="shop-button">
+            Перейти до магазину →
+        </a>
+    </div>
+
+</div>
+
+<section class="info-block">
+
+    <div class="text">
+        <h2>ESP плати нового покоління</h2>
+
+        <p>
+            У каталозі доступні плати для навчання, прототипування
+            та професійної розробки.
+            Wi-Fi, Bluetooth, висока продуктивність та підтримка
+            сучасних бібліотек роблять їх чудовим вибором для будь-якого рівня.
+        </p>
+
+        <ul>
+            <li>Підключення через USB</li>
+            <li>Низьке енергоспоживання</li>
+            <li>Підтримка Arduino та інших платформ</li>
+            <li>Швидкий старт для власних схем</li>
+        </ul>
+    </div>
+
+    <div class="image-placeholder">
+        <img src="{% static 'images/esp-board.jfif' %}" alt="ESP Boards">
+    </div>
+
+</section>
+
+
+<section class="info-block reverse">
+
+    <div class="image-placeholder">
+        <img src="{% static 'images/cables.webp' %}" alt="Cables and Accessories">
+    </div>
+
+    <div class="text">
+
+        <h2>Кабелі та аксесуари</h2>
+
+        <p>
+            Якісні кабелі — основа стабільного підключення.
+            Ми пропонуємо кабелі живлення, USB-підключення,
+            комплекти для макетування та швидкої збірки.
+        </p>
+
+        <p>
+            Надійна передача даних та мінімум зайвих контактів —
+            саме те, що потрібно для комфортної роботи.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="gallery">
+
+    <h2>Приклади схем та проєктів</h2>
+
+    <div class="gallery-grid">
+
+        <div class="card">
+            <img src="{% static 'images/schematics1.jpg' %}" alt="Schematic 1">
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/schematics2.webp' %}" alt="Schematic 2">
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/project.webp' %}" alt="Project">
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta">
+
+    <h2>Готовий почати свій проєкт?</h2>
+
+    <p>
+        Обери плату, кабелі та необхідні компоненти прямо зараз.
+    </p>
+
+    <a href="shop.html" class="shop-button">
+        Відкрити магазин
+    </a>
+
+</section>
+
+{% endblock %}

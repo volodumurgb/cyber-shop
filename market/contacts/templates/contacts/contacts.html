@@ -1,0 +1,27 @@
+{% extends "shop/layout.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    <p>Зв'яжіться з нами за допомогою наступних контактів:</p>
+    <ul class="contact-list">
+    <li>
+        <i class="fa-brands fa-telegram"></i>
+        <strong>telegram:</strong>
+        <a href="https://t.me/Tyripipiptyrrip" target="_blank">Володимир</a>
+    </li>
+
+    <li>
+        <i class="fa-solid fa-envelope"></i>
+        <strong>Email:</strong>
+        <a href="mailto:info@market.com">info@market.com</a>
+    </li>
+
+    <li>
+        <i class="fa-brands fa-github"></i>
+        <strong>GitHub:</strong>
+        <a href="https://github.com/volodumurgb" target="_blank">my github profile</a>
+    </li>
+</ul>
+{% endblock %}

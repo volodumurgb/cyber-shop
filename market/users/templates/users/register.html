@@ -1,0 +1,35 @@
+{% extends "shop/layout.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-glass-card">
+        <h1 class="auth-title">Реєстрація</h1>
+        
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }} {{ field }}           {% if field.help_text %}
+                        <small class="help-text">{{ field.help_text }}</small>
+                    {% endif %}
+                    
+                    {% for error in field.errors %}
+                        <small class="error-text">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="shop-button auth-submit">
+                Створити акаунт
+            </button>
+        </form>
+        
+        <p class="auth-footer">
+            Вже є акаунт? <a href="#">Увійти</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

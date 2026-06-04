@@ -1,0 +1,42 @@
+{% extends "shop/layout.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>Кошик товарів</h1>
+    
+    {% if cart_items %}
+        <div class="cart-container">
+            
+            {% for item in cart_items %}
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" class="cart-item-img">
+                        {% endif %}
+                        <span class="cart-item-title">{{ item.product.title }}</span>
+                    </div>
+                    
+                    <div class="cart-item-details">
+                        x{{ item.quantity }} шт. 
+                        <span class="cart-item-price">{{ item.total_price }} грн</span>
+                    </div>
+                </div>
+            {% endfor %}
+            
+            <h2 class="cart-total">
+                Разом: {{ total_price }} грн
+            </h2>
+            
+            <div class="cart-actions">
+                <a href="{% url 'checkout' %}" class="shop-button success-btn">
+                     Оформити замовлення
+                </a>
+            </div>
+            
+        </div>
+    {% else %}
+        <p class="empty-cart-msg">Ваш кошик зараз порожній.</p>
+        <a href="{% url 'catalog' %}" class="shop-button">Повернутися до каталогу</a>
+    {% endif %}
+{% endblock %}
